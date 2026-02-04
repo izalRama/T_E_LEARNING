@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+{% set title = "Tugas" %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <h3 class="text-2xl font-semibold">Daftar kelas</h3>
+
+</div>
+
+<!-- Form Pencarian -->
+<form hx-get="{{ url_for('tugas.index') }}"
+      hx-target="#tugas-list"
+      hx-trigger="keyup delay:400ms"
+      class="mb-4">
+
+    <!-- <input type="text"
+           name="q"
+           class="form-control"
+           placeholder="Cari tugas..."
+           value="{{ request.args.get('q','') }}"> -->
+</form>
+
+<!-- LIST CONTENT -->
+<div id="tugas-list">
+    {% include "pages/tugas/list.html" %}
+</div>
+
+{% endblock %}

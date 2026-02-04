@@ -1,0 +1,70 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Profile{% endblock %}
+{% set title = "Profile" %}
+
+{% block content %}
+<div class="p-6 bg-gray-50 dark:bg-slate-900">
+
+    <!-- Header: Kembali ke Dashboard -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-semibold text-gray-800 dark:text-gray-100">User Profile</h2>
+        <a href="{{ url_for('auth.dashboard') }}" class="text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-all px-6 py-3 rounded-md">
+            Kembali ke Dashboard
+        </a>
+    </div>
+
+    <!-- User Info and Actions (Tombol di kanan informasi) -->
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg flex flex-col md:flex-row items-start md:items-center space-y-6 md:space-y-0">
+
+        <!-- User Info Section (Kiri) -->
+        <div class="flex-1">
+            <h3 class="text-2xl font-semibold text-black dark:text-gray-100">User Information</h3>
+            <p class="mt-4 text-black dark:text-gray-300"><span class="font-semibold">Nama Lengkap:</span> {{ data.nama_lengkap }}</p>
+            <p class="mt-2 text-black dark:text-gray-300"><span class="font-semibold">Nomor Induk:</span> {{ data.nomor_induk }}</p>
+            <p class="mt-2 text-black dark:text-gray-300"><span class="font-semibold">Alamat:</span> {{ data.alamat }}</p>
+            <p class="mt-2 text-black dark:text-gray-300"><span class="font-semibold">Nomor HP:</span> {{ data.nomor_hp }}</p>
+            <p class="mt-2 text-black dark:text-gray-300"><span class="font-semibold">Role:</span> 
+                {% if data.role == 'mahasiswa' %}
+                    Mahasiswa
+                {% elif data.role == 'dosen' %}
+                    Dosen
+                {% elif data.role == 'admin' %}
+                    Admin
+                {% else %}
+                    Unknown Role
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Tombol untuk Edit Biodata, Ubah Username, dan Ubah Password (Sisi Kanan) -->
+        <div class="flex flex-col space-y-4 ml-6">
+            <!-- Tombol Edit Biodata -->
+            <a href="{{ url_for('auth.edit_biodata', id=data.id_user) }}" class="w-full max-w-md text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-all px-6 py-3 rounded-md text-center">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z"></path>
+                </svg>
+                Edit Biodata
+            </a>
+
+            <!-- Tombol Change Username -->
+            <a href="{{ url_for('auth.change_username', id=data.id_user) }}" class="w-full max-w-md text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-all px-6 py-3 rounded-md text-center">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z"></path>
+                </svg>
+                Change Username
+            </a>
+
+            <!-- Tombol Change Password -->
+            <a href="{{ url_for('auth.change_password', id=data.id_user) }}" class="w-full max-w-md text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-all px-6 py-3 rounded-md text-center">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z"></path>
+                </svg>
+                Change Password
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "layouts/base.html" %}
+{% set title = "Penilaian Akhir" %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <h3 class="text-2xl font-semibold">Detail Kelas</h3>
+    
+    <a href="{{ url_for('penilaian_akhir.index') }}" class="btn btn-secondary">
+        Kembali
+    </a>
+</div>
+<p class="text-m font-semibold">Matakuliah : {{matakuliah.nama_matakuliah}}</p>
+<p class="text-m font-semibold mb-4">Dosen : {{dosen.nama_lengkap}}</p>
+
+<!-- FORM BOBOT PENILAIAN -->
+{% if session["role"] != 'dosen' %}
+<div class="card mb-4 p-4">
+    <h5 class="font-semibold mb-3">Bobot Penilaian</h5>
+
+    <form method="POST"
+          action="{{ url_for('penilaian_akhir.tambah_or_update_bobot', id_kelas=id_kelas) }}"
+          class="flex-column gap-2">
+
+        <input type="number"
+               name="bobot_kehadiran"
+               class="form-control mb-2"
+               placeholder="Kehadiran (%)"
+               value="{{bobot.bobot_kehadiran}}"
+               required>
+
+        <input type="number"
+               name="bobot_tugas"
+               class="form-control mb-2"
+               placeholder="Tugas (%)"
+               value="{{bobot.bobot_tugas}}"
+               required>
+
+        <input type="number"
+               name="bobot_uts"
+               class="form-control mb-2"
+               placeholder="UTS (%)"
+               value="{{bobot.bobot_uts}}"
+               required>
+               
+        <input type="number"
+               name="bobot_uas"
+               class="form-control mb-2"
+               placeholder="UAS (%)"
+               value="{{bobot.bobot_uas}}"
+               required>
+
+        <button class="btn btn-primary">
+            {{ "Ubah" if bobot else "Tambah" }}
+        </button>
+    </form>
+</div>
+{% endif %}
+
+<!-- LIST MAHASISWA -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Mahasiswa</th>
+            <th>Kehadiran</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Nilai Akhir</th>
+            <th>Grade</th>
+            {% if session["role"] != 'dosen' %}
+            <th class="text-center">Aksi</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% if daftar_mahasiswa %}
+            {% for m in daftar_mahasiswa %}
+            <form method="POST" action="{{ url_for('penilaian_akhir.tambah_nilai', id_kelas=id_kelas) }}">
+                <tr>
+                    <input type="hidden" name="id_mahasiswa" value="{{ m.id_mahasiswa }}">
+                    <input type="hidden" name="id_matakuliah" value="{{ kelas.id_matakuliah }}">
+                    <td>{{ loop.index }}</td>
+                    <td>{{ m.nama_mahasiswa }}</td>
+                    {% if session["role"] != 'dosen' %}
+                    <td><input type="number" min="0" max="100" name="kehadiran" value="{{ m.kehadiran }}" class="form-control" required></td>
+                    <td><input type="number" min="0" max="100" name="rata_tugas" value="{{ m.rata_tugas }}" class="form-control" required></td>
+                    <td><input type="number" min="0" max="100" name="uts" value="{{ m.uts }}" class="form-control" required></td>
+                    <td><input type="number" min="0" max="100" name="uas" value="{{ m.uas }}" class="form-control" required></td>
+                    {% else %}
+                    <td>{{ m.kehadiran }}</td>
+                    <td>{{ m.rata_tugas }}</td>
+                    <td>{{ m.uts }}</td>
+                    <td>{{ m.uas }}</td>
+                    {% endif %}
+                    <td>{{ m.nilai_akhir }}</td>
+                    <td>{{ m.grade }}</td>
+                    {% if session["role"] != 'dosen' %}
+                    <td class="text-center">
+                        <button class="btn btn-success btn-sm">{{ 'Update' if m.nilai_akhir else 'Simpan' }}</button>
+                    </td>
+                    {% endif %}
+                </tr>
+            </form>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="9" class="text-center py-4">
+                    Belum ada mahasiswa di kelas ini.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+{% endblock %}

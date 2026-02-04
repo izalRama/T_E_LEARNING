@@ -1,0 +1,140 @@
+{% extends "layouts/base.html" %}
+{% set title = "Penilaian Akhir" %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <h3 class="text-2xl font-semibold">Detail Kelas</h3>
+    
+    <a href="{{ url_for('tugas.index') }}" class="btn btn-secondary">
+        Kembali
+    </a>
+</div>
+<p class="text-m font-semibold">Matakuliah : {{matakuliah.nama_matakuliah}}</p>
+<p class="text-m font-semibold mb-4">Dosen : {{dosen.nama_lengkap}}</p>
+
+<div class="flex justify-between items-center mb-4">
+    <h3 class="text-2xl font-semibold">Daftar Tugas</h3>
+    <!-- <a href="{{ url_for('tugas.tambah', id_kelas=id_kelas) }}"
+       class="btn btn-primary">
+        Tambah Tugas 
+    </a> -->
+</div>
+
+{% if role != "dosen" %}
+  <a class="btn btn-success" href="{{ url_for('tugas.tambah', id_kelas=id_kelas) }}">Tambah Tugas</a>
+{% endif %}
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nama Tugas</th>
+      <th>Batas Waktu</th>
+      {% if role != "dosen" %}<th>Penyerahan</th>{% endif %}
+      {% if role == "mahasiswa" %}<th>Status</th><th>Nilai</th>{% endif %}
+      <th>Aksi</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for t in daftar_tugas %}
+      <tr>
+        <td>{{ t.nama_tugas }}</td>
+        <td>{{ t.batas_waktu }}</td>
+
+        {% if role != "dosen" %}
+          <td>{{ t.jumlah_penyerahan }}</td>
+        {% endif %}
+
+        {% if role == "mahasiswa" %}
+          <td>
+            {% if t.sudah_mengumpulkan %}
+              Sudah mengumpulkan
+            {% else %}
+              Belum
+            {% endif %}
+          </td>
+          <td>{{ t.nilai if t.nilai is not none else "-" }}</td>
+        {% endif %}
+
+        <td>
+          {% if role == "mahasiswa" %}
+            <a class="btn btn-primary"
+               href="{{ url_for('tugas.submit', id_tugas=t.id_tugas) }}">
+              {% if t.sudah_mengumpulkan %}Update Dokumen{% else %}Upload{% endif %}
+            </a>
+          {% endif %}
+
+          {% if role != "dosen" %}
+            <a class="btn btn-primary"
+               href="{{ url_for('tugas.daftar_penyerahan', id_tugas=t.id_tugas) }}">
+              Lihat Penyerahan
+            </a>
+          {% endif %}
+            <a class="btn btn-secondary"
+               href="{{ url_for('tugas.detail_tugas', id=t.id_tugas) }}">
+              Lihat Detail
+            </a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- LIST MAHASISWA -->
+<!-- <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Mahasiswa</th>
+            <th>Kehadiran</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Nilai Akhir</th>
+            <th>Grade</th>
+            <th class="text-center">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if daftar_tugas %}
+            {% for m in daftar_tugas %}
+            <form method="POST" action="{{ url_for('penilaian_akhir.tambah_nilai', id_kelas=id_kelas) }}">
+                <tr>
+                    <input type="hidden" name="id_mahasiswa" value="{{ m.id_mahasiswa }}">
+                    <input type="hidden" name="id_matakuliah" value="{{ kelas.id_matakuliah }}">
+                    <td>{{ loop.index }}</td>
+                    <td>{{ m.nama_tugas }}</td>
+                    <!-- <td><input type="number" min="0" max="100" name="kehadiran" class="form-control" required></td>
+                    <td><input type="number" min="0" max="100" name="rata_tugas" class="form-control" required></td>
+                    <td><input type="number" min="0" max="100" name="uts" class="form-control" required></td>
+                    <td><input type="number" min="0" max="100" name="uas" class="form-control" required></td>
+                    <td>{{ m.nilai_akhir }}</td>
+                    <td>{{ m.grade }}</td> -->
+                    <td class="text-center">
+                        <!-- <button class="btn btn-success btn-sm">{{ 'Update' if m.nilai_akhir else 'Simpan' }}</button> -->
+                        <!-- <a href="{{ url_for('penilaian_akhir.tambah_nilai', id_kelas=kelas.id, id_matakuliah=kelas.id_matakuliah, id_mahasiswa=m.id_mahasiswa) }}"
+                        class="btn btn-primary">
+                            Beri Nilai
+                        </a> -->
+                        <!-- <form method="POST"
+                              action="{{ url_for('penilaian_akhir.tambah_nilai', id_kelas=kelas.id, id_matakuliah=kelas.id_matakuliah, id_mahasiswa=m.id_mahasiswa) }}"
+                              onsubmit="return confirm('Keluarkan mahasiswa ini dari kelas?')">
+                            <button class="btn btn-sm btn-danger">
+                                Beri Nilai
+                            </button>
+                        </form> -->
+                    </td>
+                </tr>
+            </form>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="9" class="text-center py-4">
+                    Belum ada mahasiswa di kelas ini.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table> -->
+
+{% endblock %}

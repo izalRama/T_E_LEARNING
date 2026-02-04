@@ -1,0 +1,31 @@
+{% extends "layouts/_base.html" %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+    <div class="w-full max-w-md p-8 bg-white rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Login</h2>
+
+        <form action="{{ url_for('auth.login') }}" method="post">
+            <!-- Username -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="username">Username</label>
+                <input type="text" name="username" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="password">Password</label>
+                <input type="password" name="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full py-2 bg-blue-500 text-white font-semibold rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">Login</button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="mt-4 text-center">
+            <a href="{{ url_for('auth.register') }}" class="text-blue-500 hover:underline">Belum punya akun? Register di sini</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

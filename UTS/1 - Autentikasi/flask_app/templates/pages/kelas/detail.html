@@ -1,0 +1,87 @@
+{% extends "layouts/base.html" %}
+{% set title = "Kelas" %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <h3 class="text-2xl font-semibold">Detail Kelas</h3>
+
+    <a href="{{ url_for('kelas.index') }}" class="btn btn-secondary">
+        Kembali
+    </a>
+
+</div>
+
+<p class="text-m font-semibold">Matakuliah : {{matakuliah.nama_matakuliah}}</p>
+    <p class="text-m font-semibold mb-4">Dosen : {{dosen.nama_lengkap}}</p>
+
+<!-- FORM TAMBAH MAHASISWA -->
+{% if session["role"] == 'admin' %}
+<div class="card mb-4 p-4">
+    <h5 class="font-semibold mb-2">Tambah Mahasiswa ke Kelas</h5>
+
+    <form method="POST"
+          action="{{ url_for('kelas.tambah_mahasiswa', id_kelas=id_kelas) }}"
+          class="flex gap-2">
+
+        <!-- <input type="text"
+               name="id_mahasiswa"
+               class="form-control"
+               placeholder="ID Mahasiswa"
+               required> -->
+        <div class>
+            <select name="id_mahasiswa" class="form-control" required>
+                <option value="" disabled selected>Pilih Mahasiswa</option>
+                {% for mahasiswa in daftar_mahasiswa_add %}
+                    <option value="{{ mahasiswa.id_user }}">{{ mahasiswa.nama_lengkap }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-primary">
+            Tambah
+        </button>
+    </form>
+</div>
+{% endif %}
+
+<!-- LIST MAHASISWA -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Nama Mahasiswa</th>
+            {% if session["role"] == 'admin' %}
+            <th class="text-center">Aksi</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% if daftar_mahasiswa %}
+            {% for m in daftar_mahasiswa %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ m.nama_mahasiswa }}</td>
+                    {% if session["role"] == 'admin' %}
+                    <td class="text-center">
+                        <form method="POST"
+                              action="{{ url_for('kelas.hapus_mahasiswa_kelas', id_mahasiswa=m.id_mahasiswa) }}"
+                              onsubmit="return confirm('Keluarkan mahasiswa ini dari kelas?')">
+                            <button class="btn btn-sm btn-danger">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="3" class="text-center py-4">
+                    Belum ada mahasiswa di kelas ini.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+{% endblock %}

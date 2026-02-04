@@ -1,0 +1,45 @@
+{% extends "layouts/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% set title = "Dashboard" %}
+
+{% block content %}
+<div >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: User Info -->
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+            <h3 class="text-2xl font-semibold text-black dark:text-gray-100">User Information</h3>
+            <p class="mt-4 text-black dark:text-gray-300"><span class="font-semibold">Nama Lengkap:</span> {{ data.nama_lengkap }}</p>
+            <p class="mt-2 text-black dark:text-gray-300"><span class="font-semibold">Alamat:</span> {{ data.alamat }}</p>
+            <p class="mt-2 text-black dark:text-gray-300"><span class="font-semibold">Role:</span> 
+                {% if data.role == 'mahasiswa' %}
+                    Mahasiswa
+                {% elif data.role == 'dosen' %}
+                    Dosen
+                {% elif data.role == 'admin' %}
+                    Admin
+                {% else %}
+                    Unknown Role
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Card 3: Quick Actions -->
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-xl transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+            <h3 class="text-2xl font-semibold text-black dark:text-gray-100">Quick Actions</h3>
+            <div class="mt-4 space-y-4">
+                <a href="{{ url_for('auth.profile') }}" class="flex gap-2 text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z"></path>
+                    </svg>
+                    View User Profiles
+                </a>
+
+                <!-- <a href="#" class="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition">Manage Content</a> -->
+                <!-- <a href="#" class="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition">View Analytics</a> -->
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

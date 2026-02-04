@@ -1,0 +1,30 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h3 class="text-2xl font-semibold mb-4">Tambah Kelas</h3>
+
+<form method="POST" class="space-y-4" action="{{ url_for('penilaian_akhir.tambah_nilai', id_kelas=kelas.id, id_matakuliah=kelas.id_matakuliah, id_mahasiswa=m.id_mahasiswa) }}">
+
+    <div>
+        <label class="form-label">Nama Kelas</label>
+        <input type="text" name="nama_kelas" class="form-control" required>
+    </div>
+
+    <div>
+        <label class="form-label">ID Mata Kuliah</label>
+        <input type="text" name="id_matakuliah" class="form-control" required>
+    </div>
+
+    <div>
+        <label class="form-label">ID Dosen</label>
+        <input type="text" name="id_dosen" class="form-control" required>
+    </div>
+
+    <button class="btn btn-primary">Simpan</button>
+    
+    <a href="{{ url_for('penilaian_akhir.index') }}" class="btn btn-secondary">Kembali</a>
+
+</form>
+
+{% endblock %}

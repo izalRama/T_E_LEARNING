@@ -1,0 +1,31 @@
+<table class="table table-striped table-bordered dark:text-white">
+    <thead class="table-dark">
+        <tr>
+            <th class="text-center">#</th>
+            <th class="text-center">Nama Mata Kuliah</th>
+            <th class="text-center">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if daftar_matakuliah %}
+            {% for k in daftar_matakuliah %}
+                <tr>
+                    <td class="text-center">{{ loop.index }}</td>
+                    <td>{{ k.nama_matakuliah }}</td>
+                    <td class="text-center space-x-1">
+                        <a href="{{ url_for('materi.detail', id=k.id) }}"
+                           class="btn btn-sm btn-info">
+                            Daftar Materi
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center py-4">
+                    Tidak ada data mata kuliah.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>

@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+{% set title = "Edit Tugas" %}
+{% block content %}
+
+<h3 class="mb-4">Edit Tugas</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nama Tugas</label>
+                <input type="text" name="nama_tugas" class="form-control"
+                       value="{{ tugas.nama_tugas }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Deskripsi</label>
+                <textarea name="deskripsi" class="form-control" rows="4">{{ tugas.deskripsi }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Batas Waktu</label>
+                <input type="datetime-local" name="batas_waktu"
+                       class="form-control"
+                       value="{{ batas_waktu_value }}" required>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('tugas.detail_tugas', id=tugas.id) }}" class="btn btn-secondary">
+                    Batal
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Simpan Perubahan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

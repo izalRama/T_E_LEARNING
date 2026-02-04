@@ -1,0 +1,46 @@
+{% extends "layouts/base.html" %}
+{% set title = "Kelas" %}
+{% block content %}
+
+<h3 class="text-2xl font-semibold mb-4">Edit Kelas</h3>
+
+<form method="POST" class="space-y-4">
+
+    <div>
+        <label class="form-label">Nama Kelas</label>
+        <input type="text" name="nama_kelas" class="form-control" required
+               value="{{ kelas.nama_kelas }}">
+    </div>
+
+    <div>
+        <label class="form-label">Mata Kuliah</label>
+        <select name="id_matakuliah" class="form-control" required>
+            <option value="" disabled>Pilih Mata Kuliah</option>
+            {% for matakuliah in daftar_matakuliah %}
+                <option value="{{ matakuliah.id }}"
+                        {% if matakuliah.id|string == kelas.id_matakuliah|string %}selected{% endif %}>
+                    {{ matakuliah.nama_matakuliah }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <label class="form-label">Dosen</label>
+        <select name="id_dosen" class="form-control" required>
+            <option value="" disabled>Pilih Dosen</option>
+            {% for dosen in daftar_dosen %}
+                <option value="{{ dosen.id_user }}"
+                        {% if dosen.id_user|string == kelas.id_dosen|string %}selected{% endif %}>
+                    {{ dosen.nama_lengkap }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-success">Update</button>
+    <a href="{{ url_for('kelas.index') }}" class="btn btn-secondary">Kembali</a>
+
+</form>
+
+{% endblock %}

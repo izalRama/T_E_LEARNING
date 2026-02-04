@@ -1,0 +1,31 @@
+{% extends "layouts/base.html" %}
+{% set title = "Materi" %}
+{% block content %}
+
+<h3 class="text-2xl font-semibold mb-4">Tambah Materi</h3>
+
+<form method="POST" enctype="multipart/form-data" class="space-y-4">
+    <input type="hidden" name="id_matakuliah" value="{{ id_matakuliah }}">
+    
+    <div>
+        <label class="form-label">Judul Materi</label>
+        <input type="text" name="judul_materi" class="form-control" required>
+    </div>
+
+    <div>
+        <label class="form-label">Deskripsi Materi</label>
+        <input type="text" name="deskripsi_materi" class="form-control" required>
+    </div>
+
+    <div>
+        <label class="form-label">Dokumen</label>
+        <input type="file" name="dokumen" class="form-control" required>
+    </div>
+
+    <button class="btn btn-primary">Simpan</button>
+
+    <a href="{{ url_for('materi.detail', id=id_matakuliah) }}" class="btn btn-secondary">Kembali</a>
+
+</form>
+
+{% endblock %}

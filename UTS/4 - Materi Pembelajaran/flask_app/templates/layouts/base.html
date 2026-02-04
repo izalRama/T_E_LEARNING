@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Learning{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        // ===== Dark Mode =====
+        if (localStorage.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <style>
+        body.dark {
+            background-color: #1e293b; /* slate-800 */
+        }
+        .sidebar-link:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+        .dark .sidebar-link:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="min-h-screen flex bg-violet-100 dark:bg-violet-900 text-gray-800 dark:text-gray-100 transition">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar"
+           class="w-64 bg-violet dark:bg-violet-800 shadow-lg fixed md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition duration-300 z-40">
+
+        <div class="p-4 border-b dark:border-slate-700 flex items-center justify-between">
+            <h1 class="text-xl font-bold">E-Learning</h1>
+
+            <!-- Close button (mobile only) -->
+            <button class="md:hidden" onclick="toggleSidebar()">
+                ✖
+            </button>
+        </div>
+
+        <!-- Menu -->
+        <nav class="mt-4">
+            <!-- <a href="{{ url_for('auth.dashboard') }}" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7m-9 2v8m-4 0h8"></path>
+                </svg>
+                Dashboard
+            </a> -->
+
+            <!-- <a href="/dosen" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z"></path>
+                </svg>
+                Dosen
+            </a>
+
+            <a href="/mahasiswa" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z"></path>
+                </svg>
+                Mahasiswa
+            </a>
+
+            <a href="/matakuliah" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 6v12m6-6H6"></path>
+                </svg>
+                Mata Kuliah
+            </a> -->
+            
+            <a href="/kelas" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M3 7h18M3 12h18M3 17h18"></path>
+                </svg>
+                Kelas
+            </a>
+
+            <!-- <a href="/tugas" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M3 7h18M3 12h18M3 17h18"></path>
+                </svg>
+                Tugas
+            </a> -->
+
+            <a href="/materi" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 6v12m6-6H6"></path>
+                </svg>
+                Materi Pembelejaran 
+            </a>
+            
+            <!-- <a href="/penilaian_akhir" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 6v12m6-6H6"></path>
+                </svg>
+                Penilaian Akhir 
+            </a>
+
+            {% if session["role"] == "admin" %}
+            <a href="{{ url_for('auth.daftar_registrasi') }}" class="flex gap-3 px-4 py-2 sidebar-link items-center">
+                <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" d="M12 6v12m6-6H6"></path>
+                </svg>
+                Daftar Registrasi
+            </a>
+            {% endif %} -->
+
+        </nav>
+    </aside>
+
+    <!-- Overlay (mobile) -->
+    <div id="overlay"
+         class="fixed inset-0 bg-black/40 hidden md:hidden z-30"
+         onclick="toggleSidebar()"></div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="flex-1 md:ml-0 ml-0">
+
+        <!-- NAVBAR -->
+        <header class="bg-violet dark:bg-violet-800 shadow p-4 flex justify-between items-center">
+
+            <!-- Sidebar toggle -->
+            <button class="md:hidden text-2xl" onclick="toggleSidebar()">☰</button>
+
+            <h2 class="text-xl font-semibold">{{ title if title else "E-Learning" }}</h2>
+
+            <!-- Right Section -->
+            <div class="flex items-center gap-4">
+
+                <!-- User Dropdown -->
+                <!-- <div class="dropdown">
+                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle"
+                            data-bs-toggle="dropdown">
+                        Account
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('auth.profile') }}">Profil</a></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}">Logout</a></li>
+                    </ul>
+                </div> -->
+
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <div class="p-6">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Sidebar & Dark Mode Scripts -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+        }
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

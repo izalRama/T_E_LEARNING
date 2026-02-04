@@ -1,0 +1,76 @@
+{% extends "layouts/base.html" %}
+{% set title = "Materi" %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <h3 class="text-2xl font-semibold">Daftar Materi</h3>
+
+    <a href="{{ url_for('materi.index') }}" class="btn btn-secondary">
+        Kembali
+    </a>
+</div>
+
+<!-- FORM TAMBAH MATERI -->
+<div class="flex justify-between items-center mb-4">
+    <h5 class="font-semibold">Mata Kuliah : {{matakuliah.nama_matakuliah}}</h5>
+
+    {% if session["role"] != 'mahasiswa' %}
+    <a href="{{ url_for('materi.tambah_materi', id_matakuliah=id_matakuliah) }}"
+       class="btn btn-primary">
+        Tambah Materi
+    </a>
+    {% endif %}
+</div>
+
+<!-- LIST MAHASISWA -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Judul Materi</th>
+            <th>Deskripsi Materi</th>
+            <th>Dokumen</th>
+            {% if session["role"] != 'mahasiswa' %}
+            <th class="text-center">Aksi</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% if daftar_materi %}
+            {% for m in daftar_materi %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ m.judul_materi }}</td>
+                    <td>{{ m.deskripsi_materi }}</td>
+                    <td>
+                        <a href="{{ url_for('materi.uploaded_file', filename=m.dokumen) }}"
+                        target="_blank" class="btn btn-success">
+                        Lihat Dokumen
+                        </a>
+                    </td>
+                    {% if session["role"] != 'mahasiswa' %}
+                    <td class="text-center">
+                        <a href="{{ url_for('materi.edit_materi', id=m.id) }}"
+                            class="btn btn-warning">
+                            Edit
+                        </a>
+                        <form method="POST"
+                            action="{{ url_for('materi.hapus_materi', id=m.id) }}"
+                            onsubmit="return confirm('Hapus materi ini?')">
+                            <button class="btn btn-sm btn-danger">Hapus</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5" class="text-center py-4">
+                    Belum ada materi untuk mata kuliah ini.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+{% endblock %}

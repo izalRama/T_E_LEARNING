@@ -1,0 +1,63 @@
+{% extends "layouts/base.html" %}
+{% set title = "Mahasiswa" %}
+{% block content %}
+
+<h3 class="text-2xl font-semibold mb-4">Edit Mahasiswa</h3>
+
+<form method="POST" class="space-y-4">
+    <input type="text" name="id_user" class="form-control"
+               value="{{ mahasiswa.id_user }}" hidden>
+    <div>
+        <label class="form-label">Nama Mahasiswa</label>
+        <input type="text" name="nama_lengkap" class="form-control"
+               value="{{ mahasiswa.nama_lengkap }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">NIM</label>
+        <input type="text" name="nomor_induk" class="form-control"
+               value="{{ mahasiswa.nomor_induk }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">Nomor HP</label>
+        <input type="text" name="nomor_hp" class="form-control"
+               value="{{ mahasiswa.nomor_hp }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">Alamat</label>
+        <input type="text" name="alamat" class="form-control"
+               value="{{ mahasiswa.alamat }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control"
+               value="{{ mahasiswa.username }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">Password</label>
+        <input type="text" name="password" class="form-control"
+               value="{{ mahasiswa.password }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">Role</label>
+    <input type="text" name="role" value="mahasiswa" class="form-control" 
+               value="{{ mahasiswa.role }}" required>
+    </div>
+
+    <div>
+        <label class="form-label">Status</label>
+    <input type="text" name="status" value="active" class="form-control" 
+               value="{{ mahasiswa.status }}" required>
+    </div>
+
+    <button class="btn btn-success">Update</button>
+    <a href="{{ url_for('mahasiswa.index') }}" class="btn btn-secondary">Kembali</a>
+
+</form>
+
+{% endblock %}

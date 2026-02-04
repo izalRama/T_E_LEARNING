@@ -1,0 +1,47 @@
+{% extends "layouts/base.html" %}
+{% set title = "Dosen" %}
+{% block content %}
+
+<h3 class="text-2xl font-semibold mb-4">Tambah Dosen</h3>
+
+<form method="POST" class="space-y-4">
+
+    <div>
+        <label class="form-label">Nama Dosen</label>
+        <input type="text" name="nama_lengkap" class="form-control" required>
+    </div>
+
+    <div>
+        <label class="form-label">NIDN</label>
+        <input type="text" name="nomor_induk" class="form-control" required>
+    </div>
+
+    <div>
+        <label class="form-label">Nomor HP</label>
+        <input type="text" name="nomor_hp" class="form-control">
+    </div>
+
+    <div>
+        <label class="form-label">Alamat</label>
+        <input type="text" name="alamat" class="form-control">
+    </div>
+
+    <div>
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control">
+    </div>
+
+    <div>
+        <label class="form-label">Password</label>
+        <input type="text" name="password" class="form-control">
+    </div>
+
+    <input type="text" name="role" value="dosen" class="form-control" hidden>
+    <input type="text" name="status" value="active" class="form-control" hidden>
+
+    <button class="btn btn-primary mt-4">Simpan</button>
+    <a href="{{ url_for('dosen.index') }}" class="btn btn-secondary mt-4">Kembali</a>
+
+</form>
+
+{% endblock %}

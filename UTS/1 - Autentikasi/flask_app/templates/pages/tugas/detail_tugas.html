@@ -1,0 +1,78 @@
+{% extends "layouts/base.html" %}
+{% set title = "Detail Tugas" %}
+{% block content %}
+
+<h3 class="mb-4">Detail Tugas</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Nama Tugas</label>
+            <p class="form-control-plaintext">
+                {{ tugas.nama_tugas }}
+            </p>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Deskripsi Tugas</label>
+            <p class="form-control-plaintext">
+                {{ tugas.deskripsi or '-' }}
+            </p>
+        </div>
+
+        {% if matakuliah.nama_matakuliah is defined %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Mata Kuliah</label>
+            <p class="form-control-plaintext">
+                {{ matakuliah.nama_matakuliah }}
+            </p>
+        </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Batas Waktu</label>
+            <p class="form-control-plaintext">
+                {% if tugas.batas_waktu %}
+                    {% if tugas.batas_waktu.__class__.__name__ == 'datetime' %}
+                        {{ tugas.batas_waktu.strftime('%d %B %Y %H:%M') }}
+                    {% else %}
+                        {{ tugas.batas_waktu }}
+                    {% endif %}
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+        </div>
+
+        {% if tugas.status is defined %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Status</label>
+            <span class="badge bg-{{ 'success' if tugas.status == 'aktif' else 'secondary' }}">
+                {{ tugas.status }}
+            </span>
+        </div>
+        {% endif %}
+
+        <div class="mt-4 d-flex gap-2">
+            <a href="{{ url_for('tugas.daftar_tugas_kelas', id_kelas=tugas.id_kelas) }}" class="btn btn-secondary">
+                Kembali
+            </a>
+            {% if role == "dosen" %}
+            <a href="{{ url_for('tugas.edit', id=tugas.id) }}" class="btn btn-warning">
+                Edit
+            </a>
+
+            <form action="{{ url_for('tugas.hapus', id=tugas.id) }}" method="POST"
+                  onsubmit="return confirm('Yakin ingin menghapus tugas ini beserta semua penyerahan dan nilainya?');">
+                <button type="submit" class="btn btn-danger">
+                    Hapus
+                </button>
+            </form>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+<table class="table table-striped table-bordered dark:text-white">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Nama</th>
+            <th>Nomor Induk</th>
+            <th>Role</th>
+            <th>Alamat</th>
+            <th>HP</th>
+            <th class="text-center">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if daftar_registrasi %}
+            {% for d in daftar_registrasi %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ d.nama_lengkap }}</td>
+                    <td>{{ d.nomor_induk }}</td>
+                    <td>{{ "Mahsiswa" if d.role=="mahasiswa" else "Dosen" }}</td>
+                    <td>{{ d.alamat }}</td>
+                    <td>{{ d.nomor_hp }}</td>
+                    <td class="text-center">
+                        <form method="POST"
+                              action="{{ url_for('auth.update_status', id=d.id_user) }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Daftarkan akun ini?')">
+                            <button class="btn btn-sm btn-success">
+                                Accept
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="7" class="text-center py-4">
+                    Tidak ada data registrasi.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
